@@ -22,7 +22,7 @@ Found a bug or have an idea? Open an issue or send a PR.
 
 | Project | What it does | Type |
 | :--- | :--- | :--- |
-| **[Pilot](https://github.com/banozz0/pilot)** | Your Mac from one key: window tiling, workspaces, a launcher, clipboard, captures, dictation and AI. Free, open source, signed and notarized by Apple. [Download Pilot 1.4.2](https://github.com/banozz0/pilot/releases/latest) · [Website and demo](https://pilot-mac.vercel.app/). | `macOS app` |
+| **[Pilot](https://github.com/banozz0/pilot)** | Your Mac from one key: window tiling, workspaces, a launcher, clipboard, captures, dictation and AI. Free, open source, signed and notarized by Apple. [Download Pilot](https://github.com/banozz0/pilot/releases/latest) · [Website and demo](https://pilot-mac.vercel.app/). [1.4.5](https://github.com/banozz0/pilot/releases/tag/v1.4.5) brought lighter settings, faster shortcuts and launcher, and Dock and theme fixes. | `macOS app` |
 | **[easy-cd](https://github.com/banozz0/easy-cd)** | Stop typing paths. Type `ecd`, pick a folder, press Enter, and your shell is there. `brew install banozz0/tap/easy-cd`. | `cli tool` |
 | **[hermes-context](https://github.com/banozz0/hermes-context)** | Every Hermes agent session in the menu bar: how full its context is, and whether it's working, waiting on me or idle. | `macOS app` |
 | **[telegram-tools](https://github.com/banozz0/telegram-tools)** | The Telegram jobs that are oddly hard, from the terminal: emptying a topic, exporting a thread, editing your bot. | `cli tool` |
@@ -35,7 +35,7 @@ All three CLIs follow the same design: local-first, no account, nothing phoned h
 
 - I decide what gets built and what counts as done; Claude Code and Codex draft the plan and write the code.
 - Nothing ships until it passes that check and I approve it; finished projects also get a review from a fresh agent that never saw the work.
-- Contributions go through each project's own maintainers: 57 merged pull requests across four open-source repos so far, 7 more in review.
+- Contributions go through each project's own maintainers: 57 merged pull requests across four open-source repos so far. [See open PRs](https://github.com/search?q=is%3Apr+is%3Aopen+author%3Abanozz0+is%3Apublic+-user%3Abanozz0&type=pullrequests).
 
 ## Contributed to
 
@@ -45,7 +45,7 @@ All three CLIs follow the same design: local-first, no account, nothing phoned h
 | **[Ghostex Mobile](https://github.com/maddada/ghostex-mobile)**<br>`TypeScript` | Merged [Empryo on the phone](https://github.com/maddada/ghostex-mobile/pull/1). |
 | **[gpui-component](https://github.com/maddada/gpui-component)**<br>`Rust` | [Tracked down a redraw loop](https://github.com/maddada/gpui-component/pull/1) that kept Ghostex rendering while idle. PR closed after upstream fixed the same issue. |
 | **[beads](https://github.com/gastownhall/beads)**<br>`Go` | [Added the `comment`, `comments` and `note` MCP tools](https://github.com/gastownhall/beads/pull/4603), so an agent can write back to its card. |
-| **[Hermes Agent](https://github.com/NousResearch/hermes-agent)**<br>`Python` | In review: [`skill_manage` follows symlinked skill folders](https://github.com/NousResearch/hermes-agent/pull/112321), [credential pools keep the model in scope](https://github.com/NousResearch/hermes-agent/pull/132231), [a gateway that stays responsive while loading profile policy](https://github.com/NousResearch/hermes-agent/pull/141161) and [Discord bots answering threads on their own posts](https://github.com/NousResearch/hermes-agent/pull/148625). |
+| **[Hermes Agent](https://github.com/NousResearch/hermes-agent)**<br>`Python` | [Co-authored a fix](https://github.com/NousResearch/hermes-agent/pull/161749) that keeps multi-profile gateways responsive when profile files are slow to load, shipped in [v0.23.6](https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.6). Open PRs cover [symlinked skills](https://github.com/NousResearch/hermes-agent/pull/112321), [model-aware credential selection](https://github.com/NousResearch/hermes-agent/pull/132231) and [Discord replies in threads on a bot's own posts](https://github.com/NousResearch/hermes-agent/pull/148625). |
 | **[Ghostex Extensions](https://github.com/maddada/Ghostex-extensions)**<br>`TypeScript` | Contributed the Canvas extension, now [drawing with real Excalidraw](https://github.com/maddada/Ghostex-extensions/pull/2). |
 | **[Sideshow](https://github.com/modem-dev/sideshow)**<br>`TypeScript` | In review: [download a surface as its source file](https://github.com/modem-dev/sideshow/pull/266), [markdown tables that scroll](https://github.com/modem-dev/sideshow/pull/267) and [an opt-in wide layout](https://github.com/modem-dev/sideshow/pull/268). |
 
