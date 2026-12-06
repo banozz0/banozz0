@@ -29,13 +29,6 @@ Found a bug or have an idea? Open an issue or send a PR.
 | **[discord-tools](https://github.com/banozz0/discord-tools)** | Same idea for your Discord bot: channels, threads, search, export. | `cli tool` |
 | **[Ghostex onboarding](https://github.com/banozz0/ghostex-onboarding-prototypes)** | The first-run flow every new Ghostex user sees. I designed it and built the clickable prototypes it was coded from. [Try it live](https://banozz0.github.io/ghostex-onboarding-prototypes/). | `design · prototype` |
 
-All three CLIs follow the same design: local-first, no account, nothing phoned home.
-
-## How I work
-
-- I decide what gets built and what counts as done; Claude Code and Codex draft the plan and write the code.
-- Nothing ships until it passes that check and I approve it; finished projects also get a review from a fresh agent that never saw the work.
-- Contributions go through each project's own maintainers: 57 merged pull requests across four open-source repos so far. [See open PRs](https://github.com/search?q=is%3Apr+is%3Aopen+author%3Abanozz0+is%3Apublic+-user%3Abanozz0&type=pullrequests).
 
 ## Contributed to
 
