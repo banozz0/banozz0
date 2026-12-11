@@ -1,8 +1,6 @@
 <div align="center">
 
-<img alt="Banozz: I run a fleet of AI agents that ship the tools I wish existed." src="assets/header.svg" width="100%">
-
-Found a bug or have an idea? Open an issue or send a PR.
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg"><img alt="Banozz. Tools for people who live on the keyboard." src="assets/header-light.svg" width="100%"></picture>
 
 <a href="mailto:banozz.dev@gmail.com"><img alt="Email: get in touch" src="https://img.shields.io/badge/-Get%20in%20touch-b91c3c?style=for-the-badge&labelColor=941630&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyLjI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxyZWN0IHdpZHRoPSIyMCIgaGVpZ2h0PSIxNiIgeD0iMiIgeT0iNCIgcng9IjIiLz48cGF0aCBkPSJtMjIgNy04Ljk3IDUuN2ExLjk0IDEuOTQgMCAwIDEtMi4wNiAwTDIgNyIvPjwvc3ZnPg%3D%3D"></a>
 <a href="https://www.linkedin.com/in/banozzdev/"><img alt="LinkedIn: banozzdev" src="https://img.shields.io/badge/-LinkedIn-0a66c2?style=for-the-badge&labelColor=08519b"></a>
@@ -12,22 +10,27 @@ Found a bug or have an idea? Open an issue or send a PR.
 
 </div>
 
----
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-shipped-dark.svg"><img alt="Shipped." src="assets/h-shipped-light.svg" width="100%"></picture>
 
-## Shipped
+<a href="https://www.pilotformac.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pilot-dark.svg"><img alt="Pilot: a keyboard-first desktop for Mac" src="assets/pilot-light.svg" width="100%"></picture></a>
+<p align="right"><a href="https://www.pilotformac.com/">Website and demo</a> · <a href="https://github.com/banozz0/pilot/releases/latest">Download</a></p>
 
-| Project | What it does | Type |
-| :--- | :--- | :--- |
-| **[Pilot](https://github.com/banozz0/pilot)** | A keyboard-first desktop for Mac. Use a single Hyper key for window tiling, workspaces, app launching, clipboard history, dictation and AI. Free and open source. [Website and demo](https://www.pilotformac.com/) · [Download](https://github.com/banozz0/pilot/releases/latest) | `macOS app` |
-| **[easy-cd](https://github.com/banozz0/easy-cd)** | Stop typing paths. Type `ecd`, pick a folder, press Enter, and your shell is there. `brew install banozz0/tap/easy-cd`. | `cli tool` |
-| **[hermes-context](https://github.com/banozz0/hermes-context)** | Every Hermes agent session in the menu bar: how full its context is, and whether it's working, waiting on me or idle. | `macOS app` |
-| **[telegram-tools](https://github.com/banozz0/telegram-tools)** | The Telegram jobs that are oddly hard, from the terminal: emptying a topic, exporting a thread, editing your bot. | `cli tool` |
-| **[discord-tools](https://github.com/banozz0/discord-tools)** | Same idea for your Discord bot: channels, threads, search, export. | `cli tool` |
+<a href="https://github.com/banozz0/easy-cd"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/easy-cd-dark.svg"><img alt="easy-cd: type ecd, pick a folder, press Enter" src="assets/easy-cd-light.svg" width="100%"></picture></a>
+<a href="https://github.com/banozz0/hermes-context"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/hermes-context-dark.svg"><img alt="hermes-context: every Hermes agent in the menu bar" src="assets/hermes-context-light.svg" width="100%"></picture></a>
+<a href="https://github.com/banozz0/telegram-tools"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/telegram-tools-dark.svg"><img alt="telegram-tools: the Telegram jobs that are oddly hard" src="assets/telegram-tools-light.svg" width="100%"></picture></a>
+<a href="https://github.com/banozz0/discord-tools"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/discord-tools-dark.svg"><img alt="discord-tools: the same for your Discord bot" src="assets/discord-tools-light.svg" width="100%"></picture></a>
 
-## Open-source projects contributed to
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-upstream-dark.svg"><img alt="Upstream." src="assets/h-upstream-light.svg" width="100%"></picture>
 
-<a href="https://github.com/NousResearch/hermes-agent/pull/161749"><img alt="NousResearch/hermes-agent: multi-profile gateway fix, co-authored" src="assets/oss-hermes.svg" width="100%"></a>
-<a href="https://github.com/gastownhall/beads/pulls?q=is%3Apr+author%3Abanozz0+is%3Amerged"><img alt="gastownhall/beads: MCP comments and issue notes" src="assets/oss-beads.svg" width="100%"></a>
-<a href="https://github.com/maddada/Ghostex/pulls?q=is%3Apr+author%3Abanozz0+is%3Amerged"><img alt="maddada/Ghostex: bots, Kanban, agent dispatch and chat" src="assets/oss-ghostex.svg" width="100%"></a>
+<a href="https://github.com/maddada/Ghostex/pulls?q=is%3Apr+author%3Abanozz0+is%3Amerged"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/ghostex-dark.svg"><img alt="Ghostex: PRs merged" src="assets/ghostex-light.svg" width="100%"></picture></a>
 
-<img alt="Contributions, merged upstream PRs and open-source repos" src="assets/stats.svg" width="100%">
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-lately-dark.svg"><img alt="Lately." src="assets/h-lately-light.svg" width="100%"></picture>
+
+<a href="https://github.com/banozz0"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stat-contributions-dark.svg"><img alt="Contributions in the past year" src="assets/stat-contributions-light.svg" width="32%"></picture></a>
+<a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Abanozz0+-user%3Abanozz0"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stat-prs-dark.svg"><img alt="PRs merged upstream" src="assets/stat-prs-light.svg" width="32%"></picture></a>
+<a href="https://github.com/banozz0/pilot/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stat-releases-dark.svg"><img alt="Pilot releases" src="assets/stat-releases-light.svg" width="32%"></picture></a>
+
+<a href="https://github.com/banozz0"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/chart-dark.svg"><img alt="Contributions per week" src="assets/chart-light.svg" width="100%"></picture></a>
+
+<!-- prs:start -->
+<!-- prs:end -->

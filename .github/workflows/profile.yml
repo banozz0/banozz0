@@ -21,11 +21,11 @@ jobs:
       - run: node scripts/build-profile.mjs
         env:
           GH_TOKEN: ${{ github.token }}
-      - name: Commit changed cards
+      - name: Commit changed images and PR list
         run: |
-          git add assets/*.svg
+          git add assets/*.svg README.md
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "profile: refresh contribution cards"
+          git commit -m "profile: refresh numbers"
           git push
