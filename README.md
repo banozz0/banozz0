@@ -1,8 +1,6 @@
 <div align="center">
 
-# Banozz
-
-### I build with AI agents and ship the tools I wish already existed.
+<img alt="Banozz: I run a fleet of AI agents that ship the tools I wish existed." src="assets/header.svg" width="100%">
 
 Found a bug or have an idea? Open an issue or send a PR.
 
@@ -26,14 +24,10 @@ Found a bug or have an idea? Open an issue or send a PR.
 | **[telegram-tools](https://github.com/banozz0/telegram-tools)** | The Telegram jobs that are oddly hard, from the terminal: emptying a topic, exporting a thread, editing your bot. | `cli tool` |
 | **[discord-tools](https://github.com/banozz0/discord-tools)** | Same idea for your Discord bot: channels, threads, search, export. | `cli tool` |
 
-## Merged upstream
+## Open-source projects contributed to
 
-```diff
-+ Ghostex       Bots, Kanban and agent dispatch
-+ Hermes Agent  Multi-profile gateway fix
-+ beads         MCP comments and issue notes
-```
+<a href="https://github.com/NousResearch/hermes-agent/pull/161749"><img alt="NousResearch/hermes-agent: multi-profile gateway fix, co-authored" src="assets/oss-hermes.svg" width="100%"></a>
+<a href="https://github.com/gastownhall/beads/pulls?q=is%3Apr+author%3Abanozz0+is%3Amerged"><img alt="gastownhall/beads: MCP comments and issue notes" src="assets/oss-beads.svg" width="100%"></a>
+<a href="https://github.com/maddada/Ghostex/pulls?q=is%3Apr+author%3Abanozz0+is%3Amerged"><img alt="maddada/Ghostex: bots, Kanban, agent dispatch and chat" src="assets/oss-ghostex.svg" width="100%"></a>
 
-[Ghostex PRs](https://github.com/maddada/Ghostex/pulls?q=is%3Apr+author%3Abanozz0+is%3Amerged) · [Hermes Agent PR](https://github.com/NousResearch/hermes-agent/pull/161749) · [beads PR](https://github.com/gastownhall/beads/pull/4603)
-
-<p align="center"><img alt="Banozz's GitHub stats" src="https://github-stats-extended.vercel.app/api?username=banozz0&show_icons=true&hide_border=true&bg_color=00000000&title_color=8B5CF6&icon_color=EF4444&text_color=888888&ring_color=8B5CF6"></p>
+<img alt="Contributions, merged upstream PRs and open-source repos" src="assets/stats.svg" width="100%">
