@@ -8,7 +8,7 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const USER = "banozz0";
-const HOOK = "Tools for people who live on the keyboard.";
+const HOOK = "If I do it twice, I build a tool for it.";
 const PILOT = "A keyboard-first desktop for Mac.";
 const SHIPPED = [
   { repo: "easy-cd", text: "Type ecd, pick a folder, you’re there." },

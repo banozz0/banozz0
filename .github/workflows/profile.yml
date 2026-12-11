@@ -4,8 +4,6 @@ on:
   schedule:
     - cron: "17 5 * * *"
   workflow_dispatch:
-  push:
-    branches: [profile-redesign]  # preview only; dropped before main
 
 permissions:
   contents: write
