@@ -7,7 +7,7 @@
 
 <p><a href="https://www.pilotformac.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pilot-dark.svg"><img alt="Pilot v1.4.6: A keyboard-first desktop for Mac." src="assets/pilot-light.svg" width="100%"></picture></a><br>
 <a href="https://github.com/banozz0/easy-cd"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/easy-cd-dark.svg"><img alt="easy-cd v1.0.2: Type ecd, pick a folder, you’re there." src="assets/easy-cd-light.svg" width="100%"></picture></a><br>
-<a href="https://github.com/banozz0/hermes-context"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/hermes-context-dark.svg"><img alt="hermes-context v0.1.1: Every Hermes agent in your menu bar." src="assets/hermes-context-light.svg" width="100%"></picture></a><br>
+<a href="https://github.com/banozz0/hermes-context"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/hermes-context-dark.svg"><img alt="hermes-context archived: Every Hermes agent in your menu bar." src="assets/hermes-context-light.svg" width="100%"></picture></a><br>
 <a href="https://github.com/banozz0/telegram-tools"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/telegram-tools-dark.svg"><img alt="telegram-tools v3.40.1: The Telegram jobs that are oddly hard." src="assets/telegram-tools-light.svg" width="100%"></picture></a><br>
 <a href="https://github.com/banozz0/discord-tools"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/discord-tools-dark.svg"><img alt="discord-tools v0.25.0: The same, for your Discord bot." src="assets/discord-tools-light.svg" width="100%"></picture></a></p>
 
