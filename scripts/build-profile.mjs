@@ -279,7 +279,7 @@ async function main() {
   const readme = new URL("README.md", ROOT);
   const md = readFileSync(readme, "utf8");
   if (!md.includes("<!-- prs:start -->")) throw new Error("README has no prs markers");
-  writeFileSync(readme, md.replace(/(<!-- prs:start -->\n)[\s\S]*?(\n<!-- prs:end -->)/, `$1${prList(prs)}$2`));
+  writeFileSync(readme, md.replace(/(<!-- prs:start -->)[\s\S]*?(<!-- prs:end -->)/, (_, a, b) => `${a}\n${prList(prs)}\n${b}`));
   console.log(`ghostex ${ghostex.merged} merged, rank ${ghostex.rank}; ${prs.length} PRs; pilot ${pilot.version}`);
 }
 
