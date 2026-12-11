@@ -186,7 +186,8 @@ async function main() {
   const contrib = gh("graphql", "-f", `query={ user(login: "${USER}") { contributionsCollection { contributionCalendar { totalContributions } } } }`)
     .data.user.contributionsCollection.contributionCalendar.totalContributions;
   const pilotTag = latestTag("pilot");
-  for (const p of SHIPPED) p.tag = latestTag(p.repo);
+  // An archived repo shows "archived" in place of its release tag.
+  for (const p of SHIPPED) p.tag = gh(`repos/${USER}/${p.repo}`).archived ? "archived" : latestTag(p.repo);
 
   write("header", header);
   LINKS.forEach((l, i) => write(`link-${l.id}`, swatch(l, i)));
