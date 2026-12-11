@@ -31,8 +31,9 @@ const THEMES = {
   dark: { ink: "#f2f2f2", dim: "#9a9aa0", tile: "#1c1c1f", tileLine: "#2e2e33" },
   light: { ink: "#0a0a0a", dim: "#5f6168", tile: "#f4f4f5", tileLine: "#dedee2" },
 };
-const P = { mint: "#3ddc97", coral: "#ff6b4a", sky: "#3fa9f5", sun: "#ffc22e" };
-const PAL = [P.mint, P.coral, P.sky, P.sun];
+const P = { mint: "#3ddc97", coral: "#ff6b4a", sky: "#3fa9f5", sun: "#ffc22e", purple: "#a77bff" };
+// Mint stays Pilot's own; everything else takes these in turn.
+const PAL = [P.coral, P.sky, P.sun, P.purple];
 const W = 860;
 
 const gh = (...args) => JSON.parse(execFileSync("gh", ["api", ...args], { encoding: "utf8" }));
@@ -83,13 +84,13 @@ function brush(x, y, w, h, color, delay, { vertical = false, dur = 0.8 } = {}) {
 
 const header = (c) => svg({ w: W, h: 300, label: `Banozz. ${HOOK}`, fonts: ["UB", "G3"], body: `
 <text class="rise" x="${W / 2}" y="112" text-anchor="middle" font-family="UB" font-size="96" fill="${c.ink}">Banozz.</text>
-${PAL.map((col, i) => brush(W / 2 - 238 + i * 122, 150, 110, 24, col, 0.4 + i * 0.25, { dur: 0.5 })).join("")}
+${brush(W / 2 - 240, 146, 480, 28, c.ink, 0.4, { dur: 0.9 })}
 <text class="fade" ${t(1.6)} x="${W / 2}" y="250" text-anchor="middle" font-family="G3" font-size="36" fill="${c.dim}">${esc(HOOK)}</text>` });
 
 const swatch = (l, i) => (c) => {
-  const w = l.label.length * 10 + 28;
-  return svg({ w, h: 50, label: l.label, fonts: ["G6"], body: `<text x="${w / 2}" y="26" text-anchor="middle" font-family="G6" font-size="18" fill="${c.ink}">${esc(l.label)}</text>
-${brush(6, 34, w - 12, 12, PAL[i % 4], 0.2 + i * 0.15, { dur: 0.45 })}` });
+  const w = Math.max(56, l.label.length * 10 + 40), d = 0.2 + i * 0.15;
+  return svg({ w, h: 56, label: l.label, fonts: ["G6"], body: `${brush(0, 0, w, 58, PAL[i % 4], d, { dur: 0.45 })}
+<text class="fade" ${t(d + 0.15)} x="${w / 2}" y="29" text-anchor="middle" font-family="G6" font-size="18" fill="#0a0a0a">${esc(l.label)}</text>` });
 };
 
 const pilotLogo = (x, y, s, c) => `<g transform="translate(${x} ${y}) scale(${s / 1024})"><rect x="8" y="8" width="1008" height="1008" rx="232" fill="${c.tile}" stroke="${c.tileLine}" stroke-width="16"/>
@@ -105,7 +106,7 @@ ${brush(186, 108, 250, 20, P.mint, 0.5)}
 
 const row = (p, i) => (c) => svg({ w: W, h: 150, label: `${p.repo} ${p.tag}: ${p.text}`, fonts: ["G6", "G4", "GM"], body: `
 <text x="0" y="52" font-family="G6" font-size="38" fill="${c.ink}">${esc(p.repo)}</text>
-${brush(0, 64, p.repo.length * 20.5, 16, PAL[(i + 1) % 4], 0.2 + i * 0.12, { dur: 0.6 })}
+${brush(0, 64, p.repo.length * 20.5, 16, PAL[i % 4], 0.2 + i * 0.12, { dur: 0.6 })}
 <text x="${W}" y="50" text-anchor="end" font-family="GM" font-size="26" fill="${c.dim}">${esc(p.tag)}</text>
 <text x="0" y="122" font-family="G4" font-size="30" fill="${c.dim}">${esc(p.text)}</text>` });
 
@@ -119,18 +120,10 @@ ${brush(W - 130, 118, 130, 18, P.sky, 0.4, { dur: 0.6 })}
 <text x="${W}" y="172" text-anchor="end" font-family="GM" font-size="24" fill="${c.dim}">PRs merged</text>` });
 
 const lately = (s) => (c) => {
-  const H = 600, top = 250, base = 520, max = Math.max(1, ...s.weeks), n = s.weeks.length, gap = W / n, bw = gap * 0.62;
-  const bars = s.weeks.map((v, i) => {
-    const h = Math.max(14, (v / max) * (base - top));
-    return brush(i * gap + (gap - bw) / 2, base - h, bw, h, P.coral, 1.0 + i * 0.08, { vertical: true, dur: 0.45 });
-  }).join("");
   const num = (x, v, l, col, i) => `<text x="${x}" y="84" font-family="UB" font-size="64" fill="${c.ink}">${v}</text>${brush(x, 98, v.length * 44, 16, col, 0.2 + i * 0.25, { dur: 0.5 })}
 <text x="${x}" y="160" font-family="G4" font-size="28" fill="${c.dim}">${l}</text>`;
-  return svg({ w: W, h: H, label: `Lately: ${s.contrib} contributions in the past year, ${s.prs} PRs merged upstream, ${s.releases} Pilot releases; weekly since ${s.start}`, fonts: ["UB", "G4", "GM"], body: `
-${num(0, compact(s.contrib), "contributions", P.mint, 0)}${num(330, String(s.prs), "PRs upstream", P.sun, 1)}${num(620, String(s.releases), "Pilot releases", P.sky, 2)}
-${bars}
-<text x="0" y="${base + 50}" font-family="GM" font-size="24" fill="${c.dim}">${esc(s.start)}</text>
-<text x="${W}" y="${base + 50}" text-anchor="end" font-family="GM" font-size="24" fill="${c.dim}">contributions per week</text>` });
+  return svg({ w: W, h: 190, label: `Lately: ${s.contrib} contributions in the past year, ${s.prs} PRs merged upstream, ${s.releases} Pilot releases`, fonts: ["UB", "G4"], body: `
+${num(0, compact(s.contrib), "contributions", P.purple, 0)}${num(330, String(s.prs), "PRs upstream", P.sun, 1)}${num(620, String(s.releases), "Pilot releases", P.sky, 2)}` });
 };
 
 // --- data --------------------------------------------------------------------
@@ -141,16 +134,6 @@ async function dataUrl(url) {
   return `data:${res.headers.get("content-type") || "image/png"};base64,${Buffer.from(await res.arrayBuffer()).toString("base64")}`;
 }
 const latestTag = (repo) => gh(`repos/${USER}/${repo}/releases/latest`).tag_name;
-
-// Weekly totals from the first week with real activity (2% of the busiest), at least 12 weeks.
-function activeWeeks(weeks) {
-  const all = weeks.map((w) => ({
-    n: w.contributionDays.reduce((n, d) => n + d.contributionCount, 0),
-    start: new Date(w.contributionDays[0].date).toLocaleString("en-US", { month: "short", timeZone: "UTC" }),
-  }));
-  const max = Math.max(...all.map((w) => w.n));
-  return all.slice(Math.min(Math.max(all.findIndex((w) => w.n >= max * 0.02), 0), all.length - 12));
-}
 
 function mergedPrs() {
   const q = `is:pr is:merged author:${USER} -user:${USER}`;
@@ -200,10 +183,8 @@ async function main() {
     rank: people.findIndex((c) => c.login === USER) + 1,
     icon: await dataUrl(`https://raw.githubusercontent.com/${UPSTREAM}/HEAD/media/ghostex-marketplace-icon.png`),
   };
-  const cal = gh("graphql", "-f", `query={ user(login: "${USER}") { contributionsCollection { contributionCalendar {
-    totalContributions weeks { contributionDays { date contributionCount } } } } } }`)
-    .data.user.contributionsCollection.contributionCalendar;
-  const weeks = activeWeeks(cal.weeks);
+  const contrib = gh("graphql", "-f", `query={ user(login: "${USER}") { contributionsCollection { contributionCalendar { totalContributions } } } }`)
+    .data.user.contributionsCollection.contributionCalendar.totalContributions;
   const pilotTag = latestTag("pilot");
   for (const p of SHIPPED) p.tag = latestTag(p.repo);
 
@@ -213,7 +194,7 @@ async function main() {
   SHIPPED.forEach((p, i) => write(p.repo, row(p, i)));
   write("ghostex", ghostexRow(ghostex));
   write("lately", lately({
-    contrib: cal.totalContributions, prs: prs.length, weeks: weeks.map((w) => w.n), start: weeks[0].start,
+    contrib, prs: prs.length,
     releases: gh(`repos/${USER}/pilot/releases?per_page=100`).length,
   }));
 
@@ -233,7 +214,7 @@ ${SHIPPED.map((p) => pic(p.repo, `${p.repo} ${p.tag}: ${p.text}`, `https://githu
 
 ${prList(prs)}
 `);
-  console.log(`ghostex ${ghostex.merged} merged, rank ${ghostex.rank}; ${prs.length} PRs; pilot ${pilotTag}; ${weeks.length} weeks`);
+  console.log(`ghostex ${ghostex.merged} merged, rank ${ghostex.rank}; ${prs.length} PRs; pilot ${pilotTag}`);
 }
 
 main().catch((e) => { console.error(e.message); process.exit(1); });
