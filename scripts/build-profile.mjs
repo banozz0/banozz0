@@ -9,7 +9,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const USER = "banozz0";
 const HOOK = "If I do it twice, I build a tool for it.";
-const PILOT = "A keyboard-first desktop for Mac.";
+const PILOT = "Rice your Mac, drive it from the keyboard.";
 const SHIPPED = [
   { repo: "easy-cd", text: "Type ecd, pick a folder, you’re there." },
   { repo: "hermes-context", text: "Every Hermes agent in your menu bar." },
