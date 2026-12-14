@@ -206,7 +206,7 @@ ${pic("header", `Banozz. ${HOOK}`, `https://github.com/${USER}`)}
 <p>${LINKS.map((l) => pic(`link-${l.id}`, l.label, l.href, "")).join(" ")}</p>
 </div>
 
-<p>${pic("pilot", `Pilot ${pilotTag}: ${PILOT}`, "https://www.pilotformac.com/")}<br>
+<p>${pic("pilot", `Pilot ${pilotTag}: ${PILOT}`, `https://github.com/${USER}/pilot`)}<br>
 ${SHIPPED.map((p) => pic(p.repo, `${p.repo} ${p.tag}: ${p.text}`, `https://github.com/${USER}/${p.repo}`)).join("<br>\n")}</p>
 
 <p>${pic("ghostex", `Ghostex: ${ghostex.merged} PRs merged`, `https://github.com/${UPSTREAM}/pulls?q=is%3Apr+author%3A${USER}+is%3Amerged`)}</p>
