@@ -17,13 +17,6 @@ const SHIPPED = [
   { repo: "discord-tools", text: "The same, for your Discord bot." },
 ];
 const UPSTREAM = "maddada/Ghostex";
-// How many sponsors chose to stay private. By hand: the daily workflow's token
-// cannot see private sponsorships, so a live count would drop to 0 there.
-const PRIVATE_SPONSORS = 1;
-// Logins of those private sponsors who later said they may be named: each one
-// listed here shows as an avatar in place of one silhouette.
-const NAMED_SPONSORS = [];
-const THANKS = "Thank you for the support.";
 const LINKS = [
   { id: "mail", label: "Email", href: "mailto:banozz.dev@gmail.com" },
   { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/banozzdev/" },
@@ -126,31 +119,6 @@ const ghostexRow = (g) => (c) => svg({ w: W, h: 200, label: `Ghostex: ${g.merged
 ${brush(W - 130, 118, 130, 18, P.sky, 0.4, { dur: 0.6 })}
 <text x="${W}" y="172" text-anchor="end" font-family="GM" font-size="24" fill="${c.dim}">PRs merged</text>` });
 
-// GitHub's own plain person, for a sponsor without a picture.
-const person = (cx, cy, r, c) => `<circle cx="${cx}" cy="${cy - r * 0.22}" r="${r * 0.32}" fill="${c.dim}"/>
-<ellipse cx="${cx}" cy="${cy + r * 0.8}" rx="${r * 0.62}" ry="${r * 0.56}" fill="${c.dim}"/>`;
-
-// One right-aligned row of five circles; past five, the last one counts the rest.
-const sponsorsRow = (people, label) => (c) => {
-  const R = 42, STEP = 96, FIT = 5, cy = 74;
-  const shown = people.length > FIT ? people.slice(0, FIT - 1) : people;
-  const rest = people.length - shown.length;
-  const faces = rest ? [...shown, { more: `+${rest}` }] : shown;
-  const circles = faces.map((f, i) => {
-    const cx = W - R - 2 - (faces.length - 1 - i) * STEP;
-    const art = f.more
-      ? `<text x="${cx}" y="${cy + 9}" text-anchor="middle" font-family="GM" font-size="26" fill="${c.ink}">${f.more}</text>`
-      : `<clipPath id="sp${i}"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath><g clip-path="url(#sp${i})">${f.avatar
-        ? `<image href="${f.avatar}" x="${cx - R}" y="${cy - R}" width="${R * 2}" height="${R * 2}"/>` : person(cx, cy, R, c)}</g>`;
-    return `<g class="rise" ${t(0.3 + i * 0.12)}><circle cx="${cx}" cy="${cy}" r="${R}" fill="${c.tile}" stroke="${c.tileLine}" stroke-width="2"/>${art}</g>`;
-  }).join("\n");
-  return svg({ w: W, h: 150, label, fonts: ["G6", "G4", "GM"], body: `
-<text x="0" y="52" font-family="G6" font-size="40" fill="${c.ink}">Sponsors</text>
-${brush(0, 64, 172, 16, P.coral, 0.2, { dur: 0.6 })}
-<text x="0" y="122" font-family="G4" font-size="28" fill="${c.dim}">${esc(THANKS)}</text>
-${circles}` });
-};
-
 const lately = (s) => (c) => {
   const num = (x, v, l, col, i) => `<text x="${x}" y="84" font-family="UB" font-size="64" fill="${c.ink}">${v}</text>${brush(x, 98, v.length * 44, 16, col, 0.2 + i * 0.25, { dur: 0.5 })}
 <text x="${x}" y="160" font-family="G4" font-size="28" fill="${c.dim}">${l}</text>`;
@@ -166,28 +134,6 @@ async function dataUrl(url) {
   return `data:${res.headers.get("content-type") || "image/png"};base64,${Buffer.from(await res.arrayBuffer()).toString("base64")}`;
 }
 const latestTag = (repo) => gh(`repos/${USER}/${repo}/releases/latest`).tag_name;
-
-// Public sponsors, live. A token that may not read them leaves only the private
-// ones on the card, so the daily job still passes.
-function publicSponsors() {
-  try {
-    return gh("graphql", "-f", `query={ user(login: "${USER}") { sponsorshipsAsMaintainer(first: 100, includePrivate: false) { nodes { sponsorEntity { ... on User { login } ... on Organization { login } } } } } }`)
-      .data.user.sponsorshipsAsMaintainer.nodes.map((n) => n.sponsorEntity?.login).filter(Boolean);
-  } catch (e) {
-    console.warn(`public sponsors not read, showing the private ones only: ${e.message}`);
-    return [];
-  }
-}
-
-// Named people first, then one silhouette per private sponsor. A picture that
-// will not load becomes a silhouette too.
-async function sponsors() {
-  const logins = [...new Set([...publicSponsors(), ...NAMED_SPONSORS])];
-  const named = await Promise.all(logins.map(async (login) =>
-    ({ login, avatar: await dataUrl(`https://github.com/${login}.png?size=168`).catch(() => null) })));
-  const unnamed = Math.max(0, PRIVATE_SPONSORS - NAMED_SPONSORS.length);
-  return [...named, ...Array.from({ length: unnamed }, () => ({}))];
-}
 
 function mergedPrs() {
   // is:public, or a run under Sven's own login lists private repos' PR titles.
@@ -249,10 +195,6 @@ async function main() {
   write("pilot", pilotRow(pilotTag));
   SHIPPED.forEach((p, i) => write(p.repo, row(p, i)));
   write("ghostex", ghostexRow(ghostex));
-  const backers = await sponsors();
-  const logins = backers.flatMap((b) => b.login || []);
-  const sponsorsAlt = `Sponsors${logins.length ? ` (${logins.join(", ")})` : ""}: ${THANKS}`;
-  write("sponsors", sponsorsRow(backers, sponsorsAlt));
   write("lately", lately({
     contrib, prs: prs.length,
     releases: gh(`repos/${USER}/pilot/releases?per_page=100`).length,
@@ -270,13 +212,11 @@ ${SHIPPED.map((p) => pic(p.repo, `${p.repo} ${p.tag}: ${p.text}`, `https://githu
 
 <p>${pic("ghostex", `Ghostex: ${ghostex.merged} PRs merged`, `https://github.com/${UPSTREAM}/pulls?q=is%3Apr+author%3A${USER}+is%3Amerged`)}</p>
 
-<p>${pic("sponsors", sponsorsAlt, `https://github.com/sponsors/${USER}`)}</p>
-
 <p>${pic("lately", "Lately: contributions, PRs merged upstream, Pilot releases", `https://github.com/${USER}`)}</p>
 
 ${prList(prs)}
 `);
-  console.log(`ghostex ${ghostex.merged} merged, rank ${ghostex.rank}; ${prs.length} PRs; pilot ${pilotTag}; sponsors ${logins.length} named, ${backers.length - logins.length} private`);
+  console.log(`ghostex ${ghostex.merged} merged, rank ${ghostex.rank}; ${prs.length} PRs; pilot ${pilotTag}`);
 }
 
 main().catch((e) => { console.error(e.message); process.exit(1); });
