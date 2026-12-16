@@ -13,6 +13,8 @@
 
 <p><a href="https://github.com/maddada/Ghostex/pulls?q=is%3Apr+author%3Abanozz0+is%3Amerged"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/ghostex-dark.svg"><img alt="Ghostex: 53 PRs merged" src="assets/ghostex-light.svg" width="100%"></picture></a></p>
 
+<p><a href="https://github.com/sponsors/banozz0"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/sponsors-dark.svg"><img alt="Sponsors: Thank you, @jyoseph." src="assets/sponsors-light.svg" width="100%"></picture></a></p>
+
 <p><a href="https://github.com/banozz0"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/lately-dark.svg"><img alt="Lately: contributions, PRs merged upstream, Pilot releases" src="assets/lately-light.svg" width="100%"></picture></a></p>
 
 <details>

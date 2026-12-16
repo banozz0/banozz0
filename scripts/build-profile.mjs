@@ -119,6 +119,34 @@ const ghostexRow = (g) => (c) => svg({ w: W, h: 200, label: `Ghostex: ${g.merged
 ${brush(W - 130, 118, 130, 18, P.sky, 0.4, { dur: 0.6 })}
 <text x="${W}" y="172" text-anchor="end" font-family="GM" font-size="24" fill="${c.dim}">PRs merged</text>` });
 
+// Only public sponsors reach this card. One right-aligned row of five circles;
+// past five, the last one counts the rest. The line below names who fits on it.
+const sponsorsThanks = (people) => {
+  const names = people.map((p) => `@${p.login}`);
+  for (let n = names.length; n > 0; n--) {
+    const line = `Thank you, ${names.slice(0, n).join(", ")}${n < names.length ? ` and ${names.length - n} more` : ""}.`;
+    if (line.length <= 56) return line;
+  }
+  return "Thank you for the support.";
+};
+const sponsorsRow = (people) => (c) => {
+  const R = 42, STEP = 96, FIT = 5, cy = 46;
+  const shown = people.length > FIT ? people.slice(0, FIT - 1) : people;
+  const faces = people.length > FIT ? [...shown, { more: `+${people.length - shown.length}` }] : shown;
+  const circles = faces.map((f, i) => {
+    const cx = W - R - 2 - (faces.length - 1 - i) * STEP;
+    const art = f.avatar
+      ? `<clipPath id="sp${i}"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath><image href="${f.avatar}" x="${cx - R}" y="${cy - R}" width="${R * 2}" height="${R * 2}" clip-path="url(#sp${i})"/>`
+      : `<text x="${cx}" y="${cy + 9}" text-anchor="middle" font-family="GM" font-size="26" fill="${c.ink}">${f.more || esc(f.login[0].toUpperCase())}</text>`;
+    return `<g class="rise" ${t(0.3 + i * 0.12)}><circle cx="${cx}" cy="${cy}" r="${R}" fill="${c.tile}" stroke="${c.tileLine}" stroke-width="2"/>${art}</g>`;
+  }).join("\n");
+  return svg({ w: W, h: 150, label: `Sponsors: ${sponsorsThanks(people)}`, fonts: ["G6", "G4", "GM"], body: `
+<text x="0" y="52" font-family="G6" font-size="40" fill="${c.ink}">Sponsors</text>
+${brush(0, 64, 172, 16, P.coral, 0.2, { dur: 0.6 })}
+<text x="0" y="126" font-family="G4" font-size="28" fill="${c.dim}">${esc(sponsorsThanks(people))}</text>
+${circles}` });
+};
+
 const lately = (s) => (c) => {
   const num = (x, v, l, col, i) => `<text x="${x}" y="84" font-family="UB" font-size="64" fill="${c.ink}">${v}</text>${brush(x, 98, v.length * 44, 16, col, 0.2 + i * 0.25, { dur: 0.5 })}
 <text x="${x}" y="160" font-family="G4" font-size="28" fill="${c.dim}">${l}</text>`;
@@ -134,6 +162,22 @@ async function dataUrl(url) {
   return `data:${res.headers.get("content-type") || "image/png"};base64,${Buffer.from(await res.arrayBuffer()).toString("base64")}`;
 }
 const latestTag = (repo) => gh(`repos/${USER}/${repo}/releases/latest`).tag_name;
+
+// Public sponsors only, read live on every run: includePrivate stays false, and
+// nothing here counts, lists or stands in for a private one. A sponsor who goes
+// private leaves on the next run. A failed read returns nobody, so the README
+// drops the card instead of keeping an old one.
+async function publicSponsors() {
+  let logins = [];
+  try {
+    logins = gh("graphql", "-f", `query={ user(login: "${USER}") { sponsorshipsAsMaintainer(first: 100, includePrivate: false) { nodes { sponsorEntity { ... on User { login } ... on Organization { login } } } } } }`)
+      .data.user.sponsorshipsAsMaintainer.nodes.map((n) => n.sponsorEntity?.login).filter(Boolean);
+  } catch (e) {
+    console.warn(`public sponsors not read, no card this time: ${e.message}`);
+  }
+  return Promise.all(logins.map(async (login) =>
+    ({ login, avatar: await dataUrl(`https://github.com/${login}.png?size=168`).catch(() => null) })));
+}
 
 function mergedPrs() {
   // is:public, or a run under Sven's own login lists private repos' PR titles.
@@ -195,6 +239,9 @@ async function main() {
   write("pilot", pilotRow(pilotTag));
   SHIPPED.forEach((p, i) => write(p.repo, row(p, i)));
   write("ghostex", ghostexRow(ghostex));
+  // Written even with nobody to thank, so an old picture never stays in assets/.
+  const backers = await publicSponsors();
+  write("sponsors", sponsorsRow(backers));
   write("lately", lately({
     contrib, prs: prs.length,
     releases: gh(`repos/${USER}/pilot/releases?per_page=100`).length,
@@ -212,11 +259,13 @@ ${SHIPPED.map((p) => pic(p.repo, `${p.repo} ${p.tag}: ${p.text}`, `https://githu
 
 <p>${pic("ghostex", `Ghostex: ${ghostex.merged} PRs merged`, `https://github.com/${UPSTREAM}/pulls?q=is%3Apr+author%3A${USER}+is%3Amerged`)}</p>
 
-<p>${pic("lately", "Lately: contributions, PRs merged upstream, Pilot releases", `https://github.com/${USER}`)}</p>
+${backers.length ? `<p>${pic("sponsors", `Sponsors: ${sponsorsThanks(backers)}`, `https://github.com/sponsors/${USER}`)}</p>
+
+` : ""}<p>${pic("lately", "Lately: contributions, PRs merged upstream, Pilot releases", `https://github.com/${USER}`)}</p>
 
 ${prList(prs)}
 `);
-  console.log(`ghostex ${ghostex.merged} merged, rank ${ghostex.rank}; ${prs.length} PRs; pilot ${pilotTag}`);
+  console.log(`ghostex ${ghostex.merged} merged, rank ${ghostex.rank}; ${prs.length} PRs; pilot ${pilotTag}; ${backers.length} public sponsors`);
 }
 
 main().catch((e) => { console.error(e.message); process.exit(1); });
