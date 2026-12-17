@@ -102,7 +102,7 @@ ${pilotLogo(0, 20, 150, c)}
 <text x="186" y="92" font-family="UB" font-size="64" fill="${c.ink}">Pilot.</text>
 ${brush(186, 108, 250, 20, P.mint, 0.5)}
 <text x="186" y="178" font-family="G4" font-size="30" fill="${c.dim}">${esc(PILOT)}</text>
-<text x="${W}" y="80" text-anchor="end" font-family="GM" font-size="26" fill="${c.dim}">${stars} · free</text>` });
+<text x="${W}" y="80" text-anchor="end" font-family="GM" font-size="26" fill="${c.dim}">${stars}</text>` });
 
 const row = (p, i) => (c) => svg({ w: W, h: 150, label: `${p.repo} ${p.note}: ${p.text}`, fonts: ["G6", "G4", "GM"], body: `
 <text x="0" y="52" font-family="G6" font-size="38" fill="${c.ink}">${esc(p.repo)}</text>
