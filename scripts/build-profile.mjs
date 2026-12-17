@@ -12,9 +12,9 @@ const HOOK = "If I do it twice, I build a tool for it.";
 const PILOT = "Rice your Mac, drive it from the keyboard.";
 const SHIPPED = [
   { repo: "easy-cd", text: "Type ecd, pick a folder, you’re there." },
-  { repo: "hermes-context", text: "Every Hermes agent in your menu bar." },
   { repo: "telegram-tools", text: "The Telegram jobs that are oddly hard." },
   { repo: "discord-tools", text: "The same, for your Discord bot." },
+  { repo: "hermes-context", text: "Every Hermes agent in your menu bar." },
 ];
 const UPSTREAM = "maddada/Ghostex";
 const LINKS = [
@@ -97,17 +97,17 @@ const pilotLogo = (x, y, s, c) => `<g transform="translate(${x} ${y}) scale(${s 
 ${[[242, 242, P.mint], [534, 242, c.ink], [242, 534, c.ink], [534, 534, c.ink]].map(([sx, sy, col], i) =>
   `<rect class="rise" ${t(0.15 + i * 0.12)} x="${sx}" y="${sy}" width="248" height="248" rx="58" fill="${col}"/>`).join("")}</g>`;
 
-const pilotRow = (tag) => (c) => svg({ w: W, h: 230, label: `Pilot ${tag}: ${PILOT}`, fonts: ["UB", "G4", "GM"], body: `
+const pilotRow = (stars) => (c) => svg({ w: W, h: 230, label: `Pilot ${stars}: ${PILOT}`, fonts: ["UB", "G4", "GM"], body: `
 ${pilotLogo(0, 20, 150, c)}
 <text x="186" y="92" font-family="UB" font-size="64" fill="${c.ink}">Pilot.</text>
 ${brush(186, 108, 250, 20, P.mint, 0.5)}
 <text x="186" y="178" font-family="G4" font-size="30" fill="${c.dim}">${esc(PILOT)}</text>
-<text x="${W}" y="80" text-anchor="end" font-family="GM" font-size="26" fill="${c.dim}">${esc(tag)} · free</text>` });
+<text x="${W}" y="80" text-anchor="end" font-family="GM" font-size="26" fill="${c.dim}">${stars} · free</text>` });
 
-const row = (p, i) => (c) => svg({ w: W, h: 150, label: `${p.repo} ${p.tag}: ${p.text}`, fonts: ["G6", "G4", "GM"], body: `
+const row = (p, i) => (c) => svg({ w: W, h: 150, label: `${p.repo} ${p.note}: ${p.text}`, fonts: ["G6", "G4", "GM"], body: `
 <text x="0" y="52" font-family="G6" font-size="38" fill="${c.ink}">${esc(p.repo)}</text>
 ${brush(0, 64, p.repo.length * 20.5, 16, PAL[i % 4], 0.2 + i * 0.12, { dur: 0.6 })}
-<text x="${W}" y="50" text-anchor="end" font-family="GM" font-size="26" fill="${c.dim}">${esc(p.tag)}</text>
+<text x="${W}" y="50" text-anchor="end" font-family="GM" font-size="26" fill="${c.dim}">${p.note}</text>
 <text x="0" y="122" font-family="G4" font-size="30" fill="${c.dim}">${esc(p.text)}</text>` });
 
 const ghostexRow = (g) => (c) => svg({ w: W, h: 200, label: `Ghostex: ${g.merged} PRs merged, #${g.rank} contributor`, fonts: ["UB", "G6", "G4", "GM"], body: `
@@ -161,7 +161,7 @@ async function dataUrl(url) {
   if (!res.ok) throw new Error(`${url}: ${res.status}`);
   return `data:${res.headers.get("content-type") || "image/png"};base64,${Buffer.from(await res.arrayBuffer()).toString("base64")}`;
 }
-const latestTag = (repo) => gh(`repos/${USER}/${repo}/releases/latest`).tag_name;
+const starLabel = (repo) => `★ ${compact(repo.stargazers_count)}`;
 
 // Public sponsors only, read live on every run: includePrivate stays false, and
 // nothing here counts, lists or stands in for a private one. A sponsor who goes
@@ -230,13 +230,16 @@ async function main() {
   };
   const contrib = gh("graphql", "-f", `query={ user(login: "${USER}") { contributionsCollection { contributionCalendar { totalContributions } } } }`)
     .data.user.contributionsCollection.contributionCalendar.totalContributions;
-  const pilotTag = latestTag("pilot");
-  // An archived repo shows "archived" in place of its release tag.
-  for (const p of SHIPPED) p.tag = gh(`repos/${USER}/${p.repo}`).archived ? "archived" : latestTag(p.repo);
+  const pilotStars = starLabel(gh(`repos/${USER}/pilot`));
+  // An archived repo shows "archived" in place of its stars.
+  for (const p of SHIPPED) {
+    const repo = gh(`repos/${USER}/${p.repo}`);
+    p.note = repo.archived ? "archived" : starLabel(repo);
+  }
 
   write("header", header);
   LINKS.forEach((l, i) => write(`link-${l.id}`, swatch(l, i)));
-  write("pilot", pilotRow(pilotTag));
+  write("pilot", pilotRow(pilotStars));
   SHIPPED.forEach((p, i) => write(p.repo, row(p, i)));
   write("ghostex", ghostexRow(ghostex));
   // Written even with nobody to thank, so an old picture never stays in assets/.
@@ -254,8 +257,8 @@ ${pic("header", `Banozz. ${HOOK}`, `https://github.com/${USER}`)}
 <p>${LINKS.map((l) => pic(`link-${l.id}`, l.label, l.href, "")).join(" ")}</p>
 </div>
 
-<p>${pic("pilot", `Pilot ${pilotTag}: ${PILOT}`, `https://github.com/${USER}/pilot`)}<br>
-${SHIPPED.map((p) => pic(p.repo, `${p.repo} ${p.tag}: ${p.text}`, `https://github.com/${USER}/${p.repo}`)).join("<br>\n")}</p>
+<p>${pic("pilot", `Pilot ${pilotStars}: ${PILOT}`, `https://github.com/${USER}/pilot`)}<br>
+${SHIPPED.map((p) => pic(p.repo, `${p.repo} ${p.note}: ${p.text}`, `https://github.com/${USER}/${p.repo}`)).join("<br>\n")}</p>
 
 <p>${pic("ghostex", `Ghostex: ${ghostex.merged} PRs merged`, `https://github.com/${UPSTREAM}/pulls?q=is%3Apr+author%3A${USER}+is%3Amerged`)}</p>
 
@@ -265,7 +268,7 @@ ${backers.length ? `<p>${pic("sponsors", `Sponsors: ${sponsorsThanks(backers)}`,
 
 ${prList(prs)}
 `);
-  console.log(`ghostex ${ghostex.merged} merged, rank ${ghostex.rank}; ${prs.length} PRs; pilot ${pilotTag}; ${backers.length} public sponsors`);
+  console.log(`ghostex ${ghostex.merged} merged, rank ${ghostex.rank}; ${prs.length} PRs; pilot ${pilotStars}; ${backers.length} public sponsors`);
 }
 
 main().catch((e) => { console.error(e.message); process.exit(1); });
