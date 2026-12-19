@@ -5,7 +5,7 @@
 <p><a href="mailto:banozz.dev@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-mail-dark.svg"><img alt="Email" src="assets/link-mail-light.svg"></picture></a> <a href="https://www.linkedin.com/in/banozzdev/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-linkedin-dark.svg"><img alt="LinkedIn" src="assets/link-linkedin-light.svg"></picture></a> <a href="https://x.com/banozz_"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-x-dark.svg"><img alt="X" src="assets/link-x-light.svg"></picture></a> <a href="https://shipper.club"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-shipper-dark.svg"><img alt="Shipper Club" src="assets/link-shipper-light.svg"></picture></a> <a href="https://github.com/sponsors/banozz0"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-sponsor-dark.svg"><img alt="Sponsor" src="assets/link-sponsor-light.svg"></picture></a></p>
 </div>
 
-<p><a href="https://github.com/banozz0/pilot"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pilot-dark.svg"><img alt="Pilot ★ 16: Rice your Mac, drive it from the keyboard." src="assets/pilot-light.svg" width="100%"></picture></a><br>
+<p><a href="https://github.com/banozz0/pilot"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pilot-dark.svg"><img alt="Pilot ★ 21: Rice your Mac, drive it from the keyboard." src="assets/pilot-light.svg" width="100%"></picture></a><br>
 <a href="https://github.com/banozz0/easy-cd"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/easy-cd-dark.svg"><img alt="easy-cd ★ 3: Type ecd, pick a folder, you’re there." src="assets/easy-cd-light.svg" width="100%"></picture></a><br>
 <a href="https://github.com/banozz0/telegram-tools"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/telegram-tools-dark.svg"><img alt="telegram-tools ★ 4: The Telegram jobs that are oddly hard." src="assets/telegram-tools-light.svg" width="100%"></picture></a><br>
 <a href="https://github.com/banozz0/discord-tools"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/discord-tools-dark.svg"><img alt="discord-tools ★ 4: The same, for your Discord bot." src="assets/discord-tools-light.svg" width="100%"></picture></a><br>
@@ -18,7 +18,7 @@
 <p><a href="https://github.com/banozz0"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/lately-dark.svg"><img alt="Lately: contributions, PRs merged upstream, Pilot releases" src="assets/lately-light.svg" width="100%"></picture></a></p>
 
 <details>
-<summary><b>All 58 merged pull requests</b> in 5 open-source repos</summary>
+<summary><b>All 59 merged pull requests</b> in 6 open-source repos</summary>
 
 **[maddada/Ghostex](https://github.com/maddada/Ghostex/pulls?q=is%3Apr+author%3Abanozz0+is%3Amerged)** · 53
 
@@ -80,6 +80,10 @@
 
 - [canvas 0.2.0: draw with real Excalidraw](https://github.com/maddada/Ghostex-extensions/pull/2)
 - [Add the Canvas extension](https://github.com/maddada/Ghostex-extensions/pull/1)
+
+**[jaywcjlove/awesome-mac](https://github.com/jaywcjlove/awesome-mac/pulls?q=is%3Apr+author%3Abanozz0+is%3Amerged)** · 1
+
+- [Add Pilot to Window Management](https://github.com/jaywcjlove/awesome-mac/pull/6027)
 
 **[maddada/ghostex-mobile](https://github.com/maddada/ghostex-mobile/pulls?q=is%3Apr+author%3Abanozz0+is%3Amerged)** · 1
 
