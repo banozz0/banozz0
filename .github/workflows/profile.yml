@@ -2,7 +2,8 @@ name: Refresh profile cards
 
 on:
   schedule:
-    - cron: "17 5 * * *"
+    - cron: "0 8,12,16,21 * * *"
+      timezone: "Europe/Malta"
   workflow_dispatch:
 
 permissions:
