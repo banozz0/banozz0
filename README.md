@@ -18,7 +18,7 @@
 <p><a href="https://github.com/banozz0"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/lately-dark.svg"><img alt="Lately: contributions, PRs merged upstream, Pilot releases" src="assets/lately-light.svg" width="100%"></picture></a></p>
 
 <details>
-<summary><b>All 59 merged pull requests</b> in 6 open-source repos</summary>
+<summary><b>All 60 merged pull requests</b> in 7 open-source repos</summary>
 
 **[maddada/Ghostex](https://github.com/maddada/Ghostex/pulls?q=is%3Apr+author%3Abanozz0+is%3Amerged)** · 53
 
@@ -84,6 +84,10 @@
 **[jaywcjlove/awesome-mac](https://github.com/jaywcjlove/awesome-mac/pulls?q=is%3Apr+author%3Abanozz0+is%3Amerged)** · 1
 
 - [Add Pilot to Window Management](https://github.com/jaywcjlove/awesome-mac/pull/6027)
+
+**[serhii-londar/open-source-mac-os-apps](https://github.com/serhii-londar/open-source-mac-os-apps/pulls?q=is%3Apr+author%3Abanozz0+is%3Amerged)** · 1
+
+- [Add Pilot](https://github.com/serhii-londar/open-source-mac-os-apps/pull/3024)
 
 **[maddada/ghostex-mobile](https://github.com/maddada/ghostex-mobile/pulls?q=is%3Apr+author%3Abanozz0+is%3Amerged)** · 1
 
